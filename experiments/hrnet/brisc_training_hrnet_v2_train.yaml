@@ -9,7 +9,7 @@ WORKERS: 2
 PRINT_FREQ: 100
 
 DATASET:
-  DATASET: BRAINMRI
+  DATASET: UWS3
   ROOT: '/content/hrnetv2_sem_seg/dataset/brain_mri_sem_seg_dataset/'
   TEST_SET: 'validation'
   TRAIN_SET: 'train'
