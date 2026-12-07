@@ -31,6 +31,9 @@ class BriscBMRIDataLoader(torch.utils.data.Dataset):
         self.normalizer             = normalizer
         self.channel_values         = channel_values
 
+
+        # REZA UPDATE (12/07/26)
+        
         if not self.channel_values:
             self.label_dictionary = {
                 0:  {'name': 'background',      'train_id': 0,   'color': (150, 0, 0)}, # background is RED color
