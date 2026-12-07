@@ -45,6 +45,17 @@ def train(config, epoch, num_epoch, epoch_iters, base_lr,
     writer          = writer_dict['writer']
     global_steps    = writer_dict['train_global_steps']
     
+    # ---------- Reza: 12/7/26 ---------
+    dataset = trainloader.dataset
+
+    for i in range(min(30, len(dataset))):
+        image, label = dataset[i]
+        print(
+                f"Sample {i}: "
+                f"Image shape: {image.shape}, "
+                f"Label shape: {label.shape}"
+            )
+
     '''# ---------- debug (Reza: 10/25/24)---------
     #a = iter(trainloader)
     enumerated_items = enumerate(trainloader, 0)
