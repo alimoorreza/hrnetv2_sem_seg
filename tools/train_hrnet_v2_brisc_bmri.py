@@ -123,7 +123,7 @@ def main():
                 config.DATASET.ROOT,
                 train_dir,
                 'images',
-                '*.png'
+                '*.jpg'
             )
         )
         # REZA UPDATE (12/07/26)
@@ -134,9 +134,12 @@ def main():
         images = []
         masks = []
 
-        for i_i_fl, img_fl in enumerate(tqdm(images_files)):
+
+        num_train_samples = min(1000, len(images_files))
+        #for i_i_fl, img_fl in enumerate(tqdm(images_files)):                
+        for i_i_fl, img_fl in enumerate(tqdm(images_files[:num_train_samples])):
             images.append(np.array(
-                Image.open(img_fl)
+                Image.open(img_fl).convert('RGB')
             ))
 
             # REZA UPDATE (12/07/26)
@@ -146,7 +149,7 @@ def main():
             #           255: foreground only should be considered
             # masks.append(np.array( Image.open(masks_files[i_i_fl]) ))
            
-            mask_array  = np.array( Image.open(masks_files[i_i_fl]) ) # convert to a numpy array so that you can compare the values            
+            mask_array  = np.array( Image.open(masks_files[i_i_fl][:-4] + '.png') ) # convert to a numpy array so that you can compare the values            
             clean_mask  = np.zeros(mask_array.shape)
             idx         = np.where(mask_array == 255)
             clean_mask[idx] = 1 # SAVE THE FOREGROUND AS '1' AND KEEP BACKGROUND AS '0'
@@ -220,7 +223,7 @@ def main():
                 config.DATASET.ROOT,
                 val_dir,
                 'images',
-                '*.png'
+                '*.jpg'
             )
         )
 
@@ -228,15 +231,20 @@ def main():
         # REZA UPDATE (12/07/26)
         # NAME OF THE ANNOTATION TEST FOLDER IS 'MASKS'
         # masks_files = [os.path.join(config.DATASET.ROOT, val_dir, 'labels', os.path.basename(m_i)) for m_i in images_files]                
-        masks_files = [os.path.join(config.DATASET.ROOT, train_dir, 'masks', os.path.basename(m_i)) for m_i in images_files]
+        masks_files = [os.path.join(config.DATASET.ROOT, val_dir, 'masks', os.path.basename(m_i)) for m_i in images_files]
         
 
         images_test = []
         masks_test = []
 
-        for i_i_fl, img_fl in enumerate(tqdm(images_files)):
+        print('ROOT IMAGES DIR: ', os.path.join(config.DATASET.ROOT, val_dir, 'images', 'a.png'))
+        print('sample TEST image name: ', images_files[0])
+
+        num_test_samples = min(config.TEST.NUM_SAMPLES, len(images_files))
+        # for i_i_fl, img_fl in enumerate(tqdm(images_files)):        
+        for i_i_fl, img_fl in enumerate(tqdm(images_files[:num_test_samples])):
             images_test.append(np.array(
-                Image.open(img_fl)
+                Image.open(img_fl).convert('RGB')
             ))
 
 
@@ -247,11 +255,15 @@ def main():
             #           255: foreground only should be considered
             # masks.append(np.array( Image.open(masks_files[i_i_fl]) ))
            
-            mask_array  = np.array( Image.open(masks_files[i_i_fl]) ) # convert to a numpy array so that you can compare the values            
+            mask_array  = np.array( Image.open(masks_files[i_i_fl][:-4] + '.png') ) # convert to a numpy array so that you can compare the values            
+            
+            #import pdb
+            #pdb.set_trace()
+
             clean_mask  = np.zeros(mask_array.shape)
             idx         = np.where(mask_array == 255)
             clean_mask[idx] = 1 # SAVE THE FOREGROUND AS '1' AND KEEP BACKGROUND AS '0'
-            masks.append( clean_mask )
+            masks_test.append( clean_mask )
 
 
         
